@@ -1,0 +1,199 @@
+/* ===== Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ===== Background ===== */
+body {
+  background-color: #0b62ff;
+  color: #fff;
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Blue Pattern Background */
+.background-pattern {
+  position: fixed;
+  inset: 0;
+  background: url('pattern.svg'),
+              radial-gradient(circle at top left, #0b6aff, #0044cc);
+  background-size: 400px, cover;
+  opacity: 0.15;
+  z-index: 0;
+}
+
+/* Floating Gear Decoration */
+.floating-gear {
+  position: absolute;
+  top: 20%;
+  right: 10%;
+  width: 120px;
+  height: 120px;
+  background: url('gear.png') no-repeat center/contain;
+  animation: float 4s ease-in-out infinite;
+  z-index: 1;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(10deg); }
+}
+
+/* ===== Container ===== */
+.container {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 40px 0 120px;
+}
+
+/* ===== Logo ===== */
+.logo img {
+  width: 120px;
+  margin-bottom: 30px;
+  animation: fadeIn 1s ease-in;
+}
+
+/* ===== Text Section ===== */
+.content {
+  max-width: 600px;
+  animation: slideIn 1.2s ease-in-out;
+}
+
+.content h5 {
+  font-size: 14px;
+  letter-spacing: 2px;
+  opacity: 0.8;
+  margin-bottom: 10px;
+}
+
+.content h1 {
+  font-size: 120px;
+  font-weight: 800;
+  line-height: 0.9;
+}
+
+.content h1 span {
+  display: inline-block;
+  margin-left: 10px;
+}
+
+.content p {
+  font-size: 15px;
+  margin-top: 15px;
+  opacity: 0.9;
+}
+
+.content .highlight {
+  font-weight: 600;
+  margin-top: 20px;
+}
+
+/* ===== Button ===== */
+button {
+  background: white;
+  color: #0b62ff;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 25px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 25px;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #e3e3e3;
+}
+
+/* ===== Person Image ===== */
+.person img {
+  position: absolute;
+  right: 80px;
+  bottom: 40px;
+  width: 400px;
+  border-radius: 20px;
+  animation: fadeInUp 1.5s ease-out;
+}
+
+/* ===== Footer ===== */
+footer {
+  position: absolute;
+  bottom: 15px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+}
+
+.links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.links a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media(max-width) {
+    body{
+        overflow:visible;
+    }
+
+    .container{
+        padding: 30px 20px 80px;
+    }
+
+    .logo img{
+        width: 100px;
+    }
+
+    .container h1{
+        font-size: 70px;
+    }
+    .container p{
+        font-size: 14px;
+    }
+
+    .person img{
+        position: static;
+        width: 80%;
+        margin: 40px auto;
+        display: block;
+    }
+    footer{
+        position: static;
+        margin-top: 40px;
+    }
+
+    .floating-gear{
+        display: none;
+    }
+}
